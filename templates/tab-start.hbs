@@ -1,0 +1,43 @@
+{{!-- Start Tab — Character name, art, player assignment --}}
+<div class="tab {{tabs.start.cssClass}}" data-tab="start" data-group="t20cg-tabs"
+  role="tabpanel" id="start-panel" aria-labelledby="tab-start">
+
+  <fieldset>
+    <legend>{{localize 't20cg.app.start.player-settings'}}</legend>
+
+    <div class="form-group" id="character-name-row">
+      <label for="character-name">{{localize 't20cg.app.start.name-label'}}</label>
+      <div class="form-fields">
+        <input id="character-name" type="text" name="character-name"
+          placeholder="{{localize 't20cg.app.start.name-placeholder'}}" aria-required="true" />
+      </div>
+    </div>
+
+    {{#if isGM}}
+      <div class="form-group">
+        <label for="player-assignment">{{localize 't20cg.app.start.player-assignment-label'}}</label>
+        <div class="form-fields">
+          <select id="player-assignment" name="player">
+            <option value="">{{localize 't20cg.app.start.player-assignment-placeholder'}}</option>
+            {{#each players}}
+              <option value="{{this.id}}">{{this.name}}</option>
+            {{/each}}
+          </select>
+        </div>
+      </div>
+    {{/if}}
+
+    <div class="form-group">
+      <label for="character-art-path">{{localize 't20cg.app.start.character-art-label'}}</label>
+      <div class="form-fields">
+        <input id="character-art-path" type="text" name="character-art" readonly
+          placeholder="{{localize 't20cg.app.start.character-art-placeholder'}}" />
+        <button type="button" data-action="selectCharacterArt"
+          aria-label="{{localize 't20cg.app.start.select-art'}}">
+          {{localize 't20cg.app.start.select-art'}}
+        </button>
+      </div>
+    </div>
+
+  </fieldset>
+</div>

@@ -1,0 +1,40 @@
+{{!-- Shared selection tab for Raça and Classe --}}
+<div class="tab {{tab.cssClass}}" data-tab="{{tabName}}" data-group="t20cg-tabs"
+  role="tabpanel" id="{{tabName}}-panel" aria-labelledby="tab-{{tabName}}">
+
+  <div class="form-group">
+    <label for="{{tabName}}-dropdown">{{localize selectLabelKey}}</label>
+    <div class="form-fields">
+      <select id="{{tabName}}-dropdown" name="{{tabName}}" data-dtype="String"
+        aria-describedby="{{tabName}}-description"
+        aria-label="{{localize selectLabelKey}}" aria-required="true">
+        <option value="">{{localize selectPlaceholderKey}}</option>
+
+        {{#each docs}}
+          {{#if this.folderName}}
+            <optgroup label="{{this.folderName}}">
+              {{#each this.docs}}
+                <option value="{{this.id}} ({{this.packId}}) [{{this.uuid}}]">
+                  {{this.displayName}}
+                </option>
+              {{/each}}
+            </optgroup>
+          {{else}}
+            {{#each this.docs}}
+              <option value="{{this.id}} ({{this.packId}}) [{{this.uuid}}]">
+                {{this.displayName}}
+              </option>
+            {{/each}}
+          {{/if}}
+        {{else}}
+          <option disabled>{{localize noneKey}}</option>
+        {{/each}}
+      </select>
+    </div>
+  </div>
+
+  {{!-- Description area populated by JS on change --}}
+  <div id="{{tabName}}-description" class="t20cg-description-container"
+    role="region" aria-live="polite" aria-atomic="true">
+  </div>
+</div>

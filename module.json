@@ -1,0 +1,49 @@
+{
+  "id": "t20-char-generator",
+  "title": "T20 Char Generator",
+  "description": "Guided character creation wizard for the Tormenta20 system.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13"
+  },
+  "authors": [
+    {
+      "name": "Zapera"
+    }
+  ],
+  "esmodules": [
+    "scripts/index.mjs"
+  ],
+  "styles": [
+    "styles/t20-char-generator.css"
+  ],
+  "languages": [
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "lang/pt-BR.json"
+    }
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "tormenta20",
+        "type": "system",
+        "compatibility": {
+          "minimum": "1.5.0"
+        }
+      }
+    ]
+  },
+  "flags": {
+    "hotReload": {
+      "extensions": ["css", "hbs", "json"],
+      "paths": ["styles", "templates", "lang"]
+    }
+  },
+  "socket": false,
+  "url": "",
+  "manifest": "",
+  "download": ""
+}

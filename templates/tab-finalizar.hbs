@@ -1,0 +1,45 @@
+{{!-- Finalizar Tab — review all selections before creating actor --}}
+<div class="tab {{tabs.finalizar.cssClass}}" data-tab="finalizar" data-group="t20cg-tabs"
+  role="tabpanel" id="finalizar-panel" aria-labelledby="tab-finalizar">
+
+  <div class="review-sections">
+
+    <fieldset class="review-section">
+      <legend><i class="fa-solid fa-id-card"></i> {{localize 't20cg.app.finalizar.identity'}}</legend>
+      <div class="review-item">
+        <span class="review-label">{{localize 't20cg.app.finalizar.raca'}}:</span>
+        <span class="review-value">{{reviewRaca}}</span>
+      </div>
+      <div class="review-item">
+        <span class="review-label">{{localize 't20cg.app.finalizar.classe'}}:</span>
+        <span class="review-value">{{reviewClasse}}</span>
+      </div>
+      <div class="review-item">
+        <span class="review-label">{{localize 't20cg.app.finalizar.origem'}}:</span>
+        <span class="review-value">{{reviewOrigem}}</span>
+      </div>
+      <div class="review-item">
+        <span class="review-label">{{localize 't20cg.app.finalizar.deus'}}:</span>
+        <span class="review-value">{{reviewDeus}}</span>
+      </div>
+    </fieldset>
+
+    <fieldset class="review-section">
+      <legend><i class="fa-solid fa-fist-raised"></i> {{localize 't20cg.app.finalizar.atributos'}}</legend>
+      <div class="abilities-review">
+        {{#each reviewScores}}
+          <div class="review-ability">
+            <span class="ability-abbr">{{this.abbr}}</span>
+            <span class="ability-value">
+              {{#if (gt this.currentScore 0)}}+{{/if}}{{this.currentScore}}
+            </span>
+          </div>
+        {{/each}}
+      </div>
+    </fieldset>
+
+  </div>
+
+  <p class="finalizar-hint">{{localize 't20cg.app.finalizar.hint'}}</p>
+
+</div>

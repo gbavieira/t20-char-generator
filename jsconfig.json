@@ -1,0 +1,4 @@
+{
+  "compilerOptions": { "module": "esnext", "target": "es2022", "checkJs": true, "allowJs": true },
+  "include": ["scripts/**/*.mjs"]
+}

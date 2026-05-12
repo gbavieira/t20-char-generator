@@ -1,0 +1,67 @@
+{{!-- Biografia Tab — personality, appearance and backstory --}}
+<div class="tab {{tabs.biografia.cssClass}}" data-tab="biografia" data-group="t20cg-tabs"
+  role="tabpanel" id="biografia-panel" aria-labelledby="tab-biografia">
+
+  <fieldset>
+    <legend>{{localize 't20cg.app.biografia.characteristics'}}</legend>
+
+    <div class="form-group">
+      <label for="bio-gender">{{localize 't20cg.app.biografia.gender'}}</label>
+      <div class="form-fields">
+        <input id="bio-gender" type="text" name="gender"
+          aria-label="{{localize 't20cg.app.biografia.gender'}}" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="bio-age">{{localize 't20cg.app.biografia.age'}}</label>
+      <div class="form-fields">
+        <input id="bio-age" type="text" name="age"
+          aria-label="{{localize 't20cg.app.biografia.age'}}" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="bio-height">{{localize 't20cg.app.biografia.height'}}</label>
+      <div class="form-fields">
+        <input id="bio-height" type="text" name="height"
+          aria-label="{{localize 't20cg.app.biografia.height'}}" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="bio-weight">{{localize 't20cg.app.biografia.weight'}}</label>
+      <div class="form-fields">
+        <input id="bio-weight" type="text" name="weight"
+          aria-label="{{localize 't20cg.app.biografia.weight'}}" />
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize 't20cg.app.biografia.identity'}}</legend>
+
+    <div class="form-group">
+      <label for="bio-personality">{{localize 't20cg.app.biografia.personality'}}</label>
+      <div class="form-fields">
+        <textarea id="bio-personality" name="personality" rows="3"
+          placeholder="{{localize 't20cg.app.biografia.personality-hint'}}"></textarea>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="bio-appearance">{{localize 't20cg.app.biografia.appearance'}}</label>
+      <div class="form-fields">
+        <textarea id="bio-appearance" name="appearance" rows="3"
+          placeholder="{{localize 't20cg.app.biografia.appearance-hint'}}"></textarea>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize 't20cg.app.biografia.backstory'}}</legend>
+    <textarea id="bio-backstory" name="backstory" rows="6"
+      placeholder="{{localize 't20cg.app.biografia.backstory-hint'}}"></textarea>
+  </fieldset>
+
+</div>

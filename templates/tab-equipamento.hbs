@@ -1,0 +1,27 @@
+{{!-- Equipamento Tab — starting items from selected origin + class note --}}
+<div class="tab {{tabs.equipamento.cssClass}}" data-tab="equipamento" data-group="t20cg-tabs"
+  role="tabpanel" id="equipamento-panel" aria-labelledby="tab-equipamento">
+
+  {{#if origemName}}
+    <fieldset>
+      <legend>{{localize 't20cg.app.equipamento.origem-items-label'}} — {{origemName}}</legend>
+      {{#if origemItems.length}}
+        <ul class="equipment-list">
+          {{#each origemItems}}
+            <li><i class="fa-solid fa-suitcase"></i> {{this}}</li>
+          {{/each}}
+        </ul>
+      {{else}}
+        <p>{{localize 't20cg.app.equipamento.no-items'}}</p>
+      {{/if}}
+    </fieldset>
+  {{else}}
+    <p>{{localize 't20cg.app.equipamento.select-origin-first'}}</p>
+  {{/if}}
+
+  <fieldset>
+    <legend>{{localize 't20cg.app.equipamento.class-items-label'}}</legend>
+    <p>{{localize 't20cg.app.equipamento.class-items-note'}}</p>
+  </fieldset>
+
+</div>

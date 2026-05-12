@@ -1,0 +1,44 @@
+{{!-- Divindade Tab — optional deity selection --}}
+<div class="tab {{tabs.divindade.cssClass}}" data-tab="divindade" data-group="t20cg-tabs"
+  role="tabpanel" id="divindade-panel" aria-labelledby="tab-divindade">
+
+  <p>{{localize 't20cg.app.divindade.preamble'}}</p>
+
+  <div class="form-group">
+    <label for="divindade-dropdown">{{localize 't20cg.app.divindade.select-label'}}</label>
+    <div class="form-fields">
+      <select id="divindade-dropdown" name="divindade" data-dtype="String"
+        aria-label="{{localize 't20cg.app.divindade.select-label'}}">
+        <option value="">{{localize 't20cg.app.divindade.none'}}</option>
+        {{#each deuses}}
+          <option value="{{this.id}}" {{#if (eq this.id ../selectedDeus.id)}}selected{{/if}}>
+            {{this.name}}
+          </option>
+        {{/each}}
+      </select>
+    </div>
+  </div>
+
+  {{#if selectedDeus}}
+    <fieldset class="deus-info">
+      <legend>{{selectedDeus.name}}</legend>
+      <div class="form-group">
+        <label>{{localize 't20cg.app.divindade.symbol'}}</label>
+        <div class="form-fields"><span>{{selectedDeus.symbol}}</span></div>
+      </div>
+      <div class="form-group">
+        <label>{{localize 't20cg.app.divindade.energia'}}</label>
+        <div class="form-fields"><span>{{selectedDeus.energia}}</span></div>
+      </div>
+      <div class="form-group">
+        <label>{{localize 't20cg.app.divindade.arma'}}</label>
+        <div class="form-fields"><span>{{selectedDeus.armaPreferida}}</span></div>
+      </div>
+      <div class="form-group">
+        <label>{{localize 't20cg.app.divindade.poder'}}</label>
+        <div class="form-fields"><span>{{selectedDeus.poder}}</span></div>
+      </div>
+    </fieldset>
+  {{/if}}
+
+</div>

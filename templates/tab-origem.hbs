@@ -1,0 +1,53 @@
+{{!-- Origem Tab — origin selection with benefit picker (choose 2) --}}
+<div class="tab {{tabs.origem.cssClass}}" data-tab="origem" data-group="t20cg-tabs"
+  role="tabpanel" id="origem-panel" aria-labelledby="tab-origem">
+
+  <div class="form-group">
+    <label for="origem-dropdown">{{localize 't20cg.app.origem.select-label'}}</label>
+    <div class="form-fields">
+      <select id="origem-dropdown" name="origem" data-dtype="String"
+        aria-label="{{localize 't20cg.app.origem.select-label'}}">
+        <option value="">{{localize 't20cg.app.origem.select-placeholder'}}</option>
+        {{#each origens}}
+          <option value="{{this.id}}" {{#if (eq this.id ../selectedOrigem.id)}}selected{{/if}}>
+            {{this.name}}
+          </option>
+        {{/each}}
+      </select>
+    </div>
+  </div>
+
+  {{#if selectedOrigem}}
+    {{!-- Starting items --}}
+    {{#if selectedOrigem.items.length}}
+      <fieldset>
+        <legend>{{localize 't20cg.app.origem.items-label'}}</legend>
+        <ul class="origem-items">
+          {{#each selectedOrigem.items}}
+            <li>{{this}}</li>
+          {{/each}}
+        </ul>
+      </fieldset>
+    {{/if}}
+
+    {{!-- Benefit selection (choose 2) --}}
+    <fieldset>
+      <legend>{{localize 't20cg.app.origem.benefits-label'}}</legend>
+      <p>{{localize 't20cg.app.origem.benefits-hint'}}</p>
+
+      <div class="origem-benefits">
+        {{#each selectedOrigem.benefits}}
+          <label class="benefit-option {{#if this.unique}}benefit-unique{{/if}}">
+            <input type="checkbox" name="origem-benefit" value="{{this.name}}"
+              data-type="{{this.type}}" />
+            <span class="benefit-name">{{this.name}}</span>
+            <span class="benefit-type">
+              ({{#if (eq this.type 'pericia')}}{{localize 't20cg.app.origem.pericia'}}{{else}}{{localize 't20cg.app.origem.poder'}}{{/if}}{{#if this.unique}} — {{localize 't20cg.app.origem.unique'}}{{/if}})
+            </span>
+          </label>
+        {{/each}}
+      </div>
+    </fieldset>
+  {{/if}}
+
+</div>

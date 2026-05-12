@@ -1,0 +1,93 @@
+{{!-- Atributos Tab — T20 point buy (0-based, 10pts) and dice (4d6dl1→T20 scale) --}}
+<div class="tab {{tabs.atributos.cssClass}}" data-tab="atributos" data-group="t20cg-tabs"
+  role="tabpanel" id="atributos-panel" aria-labelledby="tab-atributos">
+
+  {{!-- Method selector --}}
+  <div class="form-group">
+    <label>{{localize 't20cg.app.atributos.method-label'}}</label>
+    <div class="form-fields">
+      <label class="radio-label">
+        <input type="radio" name="ability-method" value="pointBuy"
+          {{#if (eq abilityMethod 'pointBuy')}}checked{{/if}} />
+        {{localize 't20cg.app.atributos.method.pointBuy'}}
+      </label>
+      <label class="radio-label">
+        <input type="radio" name="ability-method" value="dice"
+          {{#if (eq abilityMethod 'dice')}}checked{{/if}} />
+        {{localize 't20cg.app.atributos.method.dice'}}
+      </label>
+    </div>
+  </div>
+
+  {{!-- Point Buy --}}
+  {{#if (eq abilityMethod 'pointBuy')}}
+    <fieldset>
+      <legend>
+        {{localize 't20cg.app.atributos.method.pointBuy'}}
+        — {{localize 't20cg.app.atributos.remaining'}}:
+        <span id="remaining-points">{{remainingPoints}}</span>/{{totalPoints}}
+      </legend>
+      <p>{{localize 't20cg.app.atributos.pointbuy-hint'}}</p>
+
+      <div class="ability-container point-buy">
+        {{#each abilities}}
+          <div id="ability-block-{{this.key}}" class="ability-block point-buy">
+            <span class="ability-label" aria-label="{{this.label}}">{{this.abbr}}</span>
+
+            <div class="control-row">
+              <button type="button" class="adjust-button minus-button"
+                data-action="adjustScore"
+                data-ability-key="{{this.key}}" data-adjust="-1"
+                aria-label="-1 {{this.label}}">
+                <i class="fa-solid fa-minus"></i>
+              </button>
+
+              <span id="ability-{{this.key}}-score" class="current-score" aria-live="polite">
+                {{this.currentScore}}
+              </span>
+
+              <button type="button" class="adjust-button plus-button"
+                data-action="adjustScore"
+                data-ability-key="{{this.key}}" data-adjust="1"
+                aria-label="+1 {{this.label}}">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+
+            <input type="hidden" name="abilities[{{this.key}}]"
+              value="{{this.currentScore}}" data-dtype="Number" />
+          </div>
+        {{/each}}
+      </div>
+    </fieldset>
+
+  {{!-- Dice Rolling --}}
+  {{else}}
+    <fieldset>
+      <legend>{{localize 't20cg.app.atributos.method.dice'}}</legend>
+      <p>{{localize 't20cg.app.atributos.dice-hint'}}</p>
+
+      <div class="ability-container dice">
+        {{#each abilities}}
+          <div id="ability-block-{{this.key}}" class="ability-block dice">
+            <span class="ability-label">{{this.abbr}}</span>
+
+            <span id="ability-{{this.key}}-score" class="current-score" aria-live="polite">
+              {{this.currentScore}}
+            </span>
+
+            <button type="button" class="roll-button" data-action="rollStat"
+              data-ability-key="{{this.key}}"
+              aria-label="{{localize 't20cg.app.atributos.roll'}} {{this.label}}">
+              <i class="fa-solid fa-dice-d6"></i>
+            </button>
+
+            <input type="hidden" name="abilities[{{this.key}}]"
+              value="{{this.currentScore}}" data-dtype="Number" />
+          </div>
+        {{/each}}
+      </div>
+    </fieldset>
+  {{/if}}
+
+</div>

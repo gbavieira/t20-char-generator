@@ -1,0 +1,47 @@
+{{!-- T20 Char Generator — Footer with navigation buttons --}}
+<footer>
+  <div class="t20cg-footer-container">
+
+    {{!-- Previous Button --}}
+    <div class="t20cg-footer-left">
+      {{#if navigationButtons}}
+        {{#unless isFirstTab}}
+          <button type="button" data-action="previousTab" class="t20cg-nav-previous"
+            data-tooltip="{{localize 't20cg.app.nav.previous'}}"
+            aria-label="{{localize 't20cg.app.nav.previous'}}">
+            <i class="fas fa-chevron-left" aria-hidden="true"></i>
+            <span>{{localize 't20cg.app.nav.previous-format' tabName=previousTabName}}</span>
+          </button>
+        {{/unless}}
+      {{/if}}
+    </div>
+
+    {{!-- Middle: Cancel --}}
+    <div class="t20cg-footer-middle">
+      <button type="button" data-action="cancelForm" class="t20cg-footer-cancel"
+        data-tooltip="{{localize 't20cg.app.cancel-description'}}"
+        aria-label="{{localize 't20cg.app.cancel'}}">
+        <span>{{localize 't20cg.app.cancel'}}</span>
+      </button>
+    </div>
+
+    {{!-- Next / Submit Button --}}
+    <div class="t20cg-footer-right">
+      {{#if isLastTab}}
+        <button type="submit" data-action="submit" class="t20cg-footer-submit"
+          data-tooltip="{{localize 't20cg.app.submit-description'}}"
+          aria-label="{{localize 't20cg.app.submit'}}">
+          <span>{{localize 't20cg.app.submit'}}</span>
+        </button>
+      {{else if navigationButtons}}
+        <button type="button" data-action="nextTab" class="t20cg-nav-next"
+          data-tooltip="{{localize 't20cg.app.nav.next'}}"
+          aria-label="{{localize 't20cg.app.nav.next'}}">
+          <span>{{localize 't20cg.app.nav.next-format' tabName=nextTabName}}</span>
+          <i class="fas fa-chevron-right" aria-hidden="true"></i>
+        </button>
+      {{/if}}
+    </div>
+
+  </div>
+</footer>

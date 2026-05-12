@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+dist/
+CLAUDE.md
+reference.md
+docs/
+SDL.md
+AGENTS.md
+.claude/
